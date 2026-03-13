@@ -4,9 +4,9 @@ import '../providers/cart_provider.dart';
 import 'order_success_screen.dart';
 
 // ── TODO STEP 5: Import Hive ────────────────────────────────
-// import 'package:hive_flutter/hive_flutter.dart';
-// import '../models/cart_item.dart';
-// import '../models/order.dart';
+import 'package:hive_flutter/hive_flutter.dart';
+import '../models/cart_item.dart';
+import '../models/order.dart';
 
 class CartScreen extends StatelessWidget {
   final void Function(Map<String, dynamic> order)? onOrderComplete;
@@ -76,30 +76,30 @@ class CartScreen extends StatelessWidget {
             child: Consumer<CartProvider>(
               builder: (context, cart, _) {
                 // TODO STEP 5: Change to use ValueListenableBuilder instead of Consumer
-                // ValueListenableBuilder(
-                //   valueListenable: Hive.box<CartItem>('cart').listenable(),
-                //   builder: (context, Box<CartItem> box, _) {
-                //     final items = box.values.toList();
+                ValueListenableBuilder(
+                  valueListenable: Hive.box<CartItem>('cart').listenable(),
+                  builder: (context, Box<CartItem> box, _) {
+                    final items = box.values.toList();
 
-                //     return ListView.builder(
-                //       itemCount: items.length,
-                //       itemBuilder: (context, i) {
-                //         final item = items[i];
-                //         return _CartItemCard(
-                //           name: item.name,
-                //           price: item.price,
-                //           quantity: item.quantity,
-                //           onIncrement: () =>
-                //               context.read<CartProvider>().increment(i),
-                //           onDecrement: () =>
-                //               context.read<CartProvider>().decrement(i),
-                //           onDelete: () =>
-                //               context.read<CartProvider>().removeAt(i),
-                //         );
-                //       },
-                //     );
-                //   },
-                // );
+                    return ListView.builder(
+                      itemCount: items.length,
+                      itemBuilder: (context, i) {
+                        final item = items[i];
+                        return _CartItemCard(
+                          name: item.name,
+                          price: item.price,
+                          quantity: item.quantity,
+                          onIncrement: () =>
+                              context.read<CartProvider>().increment(i),
+                          onDecrement: () =>
+                              context.read<CartProvider>().decrement(i),
+                          onDelete: () =>
+                              context.read<CartProvider>().removeAt(i),
+                        );
+                      },
+                    );
+                  },
+                );
 
                 if (cart.items.isEmpty) {
                   return const Center(
