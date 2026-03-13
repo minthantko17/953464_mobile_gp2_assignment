@@ -9,7 +9,7 @@ import 'models/cart_item.dart';
 
 // ── 📦 STEP 7: Uncomment after completing STEPs 1-6 ───────────────
 // This enables the Orders box for order history persistence
-// import 'models/order.dart';
+import 'models/order.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -22,8 +22,8 @@ void main() async {
 
   // ── 📦 STEP 7: Initialize Orders Box ─────────────────────────────
   // After enabling order.dart and running build_runner:
-  // Hive.registerAdapter(OrderAdapter());
-  // await Hive.openBox<Order>('orders');
+  Hive.registerAdapter(OrderAdapter());
+  await Hive.openBox<Order>('orders');
   //
   // 🎯 This creates a SECOND box for order history
   //    - 'cart' box: Current items (cleared after checkout)

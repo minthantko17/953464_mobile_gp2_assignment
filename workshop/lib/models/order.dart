@@ -20,7 +20,7 @@
 //    - 'cart' box: Current items (cleared after checkout)
 //    - 'orders' box: Past orders (persists forever)
 
-/*
+
 import 'package:hive/hive.dart';
 
 part 'order.g.dart';
@@ -74,4 +74,4 @@ class Order extends HiveObject {
     return '$hours:$minutes • $day/$month/$year';
   }
 }
-*/
+
