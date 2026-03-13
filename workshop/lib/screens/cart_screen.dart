@@ -382,18 +382,18 @@ class _TotalPanel extends StatelessWidget {
 
                     // ── 📦 STEP 8: Save Order to Hive ────────────────────────────
                     // After completing STEPs 1-7:
-                    // final ordersBox = Hive.box<Order>('orders');
-                    // final cartBox = Hive.box<CartItem>('cart');
-                    //
-                    // final order = Order(
-                    //   id: orderData['id'] as String,
-                    //   date: orderData['date'] as DateTime,
-                    //   total: orderData['total'] as double,
-                    //   itemCount: orderData['itemCount'] as int,
-                    //   itemNames: orderData['itemNames'] as List<String>,
-                    // );
-                    // ordersBox.add(order);  // Save to Hive
-                    // cartBox.clear();       // Clear cart after saving
+                    final ordersBox = Hive.box<Order>('orders');
+                    final cartBox = Hive.box<CartItem>('cart');
+                    
+                    final order = Order(
+                      id: orderData['id'] as String,
+                      date: orderData['date'] as DateTime,
+                      total: orderData['total'] as double,
+                      itemCount: orderData['itemCount'] as int,
+                      itemNames: orderData['itemNames'] as List<String>,
+                    );
+                    ordersBox.add(order);  // Save to Hive
+                    cartBox.clear();       // Clear cart after saving
 
                     // Navigate to success screen (works without Hive)
                     Navigator.push(

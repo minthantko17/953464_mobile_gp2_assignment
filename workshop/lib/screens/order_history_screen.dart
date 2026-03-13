@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 // ── 📦 STEP 8: Import Hive ────────────────────────────────────────
-// import 'package:hive_flutter/hive_flutter.dart';
-// import '../models/order.dart';
+import 'package:hive_flutter/hive_flutter.dart';
+import '../models/order.dart';
 
 // ── Order History Screen ────────────────────────────────────────────────
 // ⚠️ CURRENT: Demo mode - orders lost on restart
@@ -9,10 +9,10 @@ import 'package:flutter/material.dart';
 
 class OrderHistoryScreen extends StatelessWidget {
   // TODO STEP 8: Remove demoOrders - replace constructor with:
-  // const OrderHistoryScreen({super.key});
-  final List<Map<String, dynamic>> demoOrders;
+  const OrderHistoryScreen({super.key});
+  // final List<Map<String, dynamic>> demoOrders;
 
-  const OrderHistoryScreen({super.key, this.demoOrders = const []});
+  // const OrderHistoryScreen({super.key, this.demoOrders = const []});
 
   @override
   Widget build(BuildContext context) {
@@ -26,112 +26,112 @@ class OrderHistoryScreen extends StatelessWidget {
         ),
         iconTheme: const IconThemeData(color: Colors.white),
         // TODO STEP 8: Remove entire actions[] section (demo indicator)
-        actions: [
-          if (demoOrders.isNotEmpty)
-            Container(
-              margin: const EdgeInsets.only(right: 12),
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-              decoration: BoxDecoration(
-                color: Colors.orange.shade400,
-                borderRadius: BorderRadius.circular(20),
-              ),
-              child: const Text(
-                'Demo',
-                style: TextStyle(
-                    color: Colors.white,
-                    fontSize: 11,
-                    fontWeight: FontWeight.bold),
-              ),
-            ),
-        ],
+        // actions: [
+        //   if (demoOrders.isNotEmpty)
+        //     Container(
+        //       margin: const EdgeInsets.only(right: 12),
+        //       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+        //       decoration: BoxDecoration(
+        //         color: Colors.orange.shade400,
+        //         borderRadius: BorderRadius.circular(20),
+        //       ),
+        //       child: const Text(
+        //         'Demo',
+        //         style: TextStyle(
+        //             color: Colors.white,
+        //             fontSize: 11,
+        //             fontWeight: FontWeight.bold),
+        //       ),
+        //     ),
+        // ],
       ),
       // TODO STEP 8: Replace body with ValueListenableBuilder
       // Uncomment this block and remove the old body below:
       //
-      // body: ValueListenableBuilder(
-      //   valueListenable: Hive.box<Order>('orders').listenable(),
-      //   builder: (context, Box<Order> box, _) {
-      //     final orders = box.values.toList()
-      //       ..sort((a, b) => b.date.compareTo(a.date));
-      //
-      //     if (orders.isEmpty) {
-      //       return const Center(
-      //         child: Column(
-      //           mainAxisAlignment: MainAxisAlignment.center,
-      //           children: [
-      //             Icon(Icons.receipt_long_outlined, size: 64, color: Colors.grey),
-      //             SizedBox(height: 16),
-      //             Text('No orders yet', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
-      //             SizedBox(height: 8),
-      //             Text('Complete your first order to see it here'),
-      //           ],
-      //         ),
-      //       );
-      //     }
-      //
-      //     return ListView.builder(
-      //       padding: const EdgeInsets.all(16),
-      //       itemCount: orders.length,
-      //       itemBuilder: (context, i) {
-      //         final order = orders[i];
-      //         return _OrderCard(
-      //           id: order.id,
-      //           date: order.date,
-      //           total: order.total,
-      //           itemCount: order.itemCount,
-      //           itemNames: order.itemNames,
-      //         );
-      //       },
-      //     );
-      //   },
-      // );
-      body: demoOrders.isEmpty
-          ? const Center(
+      body: ValueListenableBuilder(
+        valueListenable: Hive.box<Order>('orders').listenable(),
+        builder: (context, Box<Order> box, _) {
+          final orders = box.values.toList()
+            ..sort((a, b) => b.date.compareTo(a.date));
+      
+          if (orders.isEmpty) {
+            return const Center(
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Icon(Icons.receipt_long_outlined,
-                      size: 64, color: Colors.grey),
+                  Icon(Icons.receipt_long_outlined, size: 64, color: Colors.grey),
                   SizedBox(height: 16),
-                  Text(
-                    'No orders yet',
-                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-                  ),
+                  Text('No orders yet', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
                   SizedBox(height: 8),
-                  Text(
-                    'Complete your first order to see it here',
-                    textAlign: TextAlign.center,
-                    style: TextStyle(color: Colors.grey),
-                  ),
-                  SizedBox(height: 24),
-                  Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 32),
-                    child: Text(
-                      'Orders are saved in memory for demo.\nAdd Hive to make them persist!',
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                        fontSize: 13,
-                        color: Colors.grey,
-                      ),
-                    ),
-                  ),
+                  Text('Complete your first order to see it here'),
                 ],
               ),
-            )
-          : ListView.builder(
-              padding: const EdgeInsets.all(16),
-              itemCount: demoOrders.length,
-              itemBuilder: (context, i) {
-                final order = demoOrders[i];
-                return _OrderCard(
-                  id: order['id'].toString(),
-                  date: order['date'] as DateTime,
-                  total: (order['total'] as num).toDouble(),
-                  itemCount: order['itemCount'] as int,
-                  itemNames: List<String>.from(order['itemNames'] ?? []),
-                );
-              },
-            ),
+            );
+          }
+      
+          return ListView.builder(
+            padding: const EdgeInsets.all(16),
+            itemCount: orders.length,
+            itemBuilder: (context, i) {
+              final order = orders[i];
+              return _OrderCard(
+                id: order.id,
+                date: order.date,
+                total: order.total,
+                itemCount: order.itemCount,
+                itemNames: order.itemNames,
+              );
+            },
+          );
+        },
+      )
+      // body: demoOrders.isEmpty
+      //     ? const Center(
+      //         child: Column(
+      //           mainAxisAlignment: MainAxisAlignment.center,
+      //           children: [
+      //             Icon(Icons.receipt_long_outlined,
+      //                 size: 64, color: Colors.grey),
+      //             SizedBox(height: 16),
+      //             Text(
+      //               'No orders yet',
+      //               style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+      //             ),
+      //             SizedBox(height: 8),
+      //             Text(
+      //               'Complete your first order to see it here',
+      //               textAlign: TextAlign.center,
+      //               style: TextStyle(color: Colors.grey),
+      //             ),
+      //             SizedBox(height: 24),
+      //             Padding(
+      //               padding: EdgeInsets.symmetric(horizontal: 32),
+      //               child: Text(
+      //                 'Orders are saved in memory for demo.\nAdd Hive to make them persist!',
+      //                 textAlign: TextAlign.center,
+      //                 style: TextStyle(
+      //                   fontSize: 13,
+      //                   color: Colors.grey,
+      //                 ),
+      //               ),
+      //             ),
+      //           ],
+      //         ),
+      //       )
+      //     : ListView.builder(
+      //         padding: const EdgeInsets.all(16),
+      //         itemCount: demoOrders.length,
+      //         itemBuilder: (context, i) {
+      //           final order = demoOrders[i];
+      //           return _OrderCard(
+      //             id: order['id'].toString(),
+      //             date: order['date'] as DateTime,
+      //             total: (order['total'] as num).toDouble(),
+      //             itemCount: order['itemCount'] as int,
+      //             itemNames: List<String>.from(order['itemNames'] ?? []),
+      //           );
+      //         },
+      //       ),
     );
   }
 }
